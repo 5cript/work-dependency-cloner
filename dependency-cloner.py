@@ -110,8 +110,8 @@ def checkout_dependencies(sources: List[dict], target: Path, update: bool):
             raise ValueError("Source entry missing 'name' field.")
 
         repo_path = target / name
-        repo = GitPython.Repo(repo_path)
         if repo_path.exists():
+            repo = GitPython.Repo(repo_path)
             if update:
                 print(f"Updating existing repository {name}...")
                 repo.remotes.origin.fetch()
@@ -129,8 +129,6 @@ def checkout_dependencies(sources: List[dict], target: Path, update: bool):
             print(f"Cloning repository {name} from {url}...")
             repo = GitPython.Repo.clone_from(url, repo_path)
             repo.git.checkout(rev)
-            if branch and not is_ancestor(repo, rev, branch):
-                raise ValueError(f"Revision {rev} is not on branch {branch} for repository {name}.")
 
 def main():
     args = parse_arguments()
