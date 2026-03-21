@@ -116,6 +116,7 @@ def checkout_dependencies(sources: List[dict], target: Path, update: bool):
                 print(f"Updating existing repository {name}...")
                 repo.remotes.origin.fetch()
                 repo.git.checkout(rev)
+                repo.git.submodule('update', '--init', '--recursive')
             else:
                 ahead_by = is_ahead(repo, rev)
                 if ahead_by > 0:
@@ -129,6 +130,7 @@ def checkout_dependencies(sources: List[dict], target: Path, update: bool):
             print(f"Cloning repository {name} from {url}...")
             repo = GitPython.Repo.clone_from(url, repo_path)
             repo.git.checkout(rev)
+            repo.git.submodule('update', '--init', '--recursive')
 
 def main():
     args = parse_arguments()
